@@ -1,0 +1,520 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:Inter, "Segoe UI", sans-serif;
+    background:#fafafa;
+    color:#111827;
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:1.3rem 8%;
+
+    border-bottom:1px solid #ececec;
+    background:white;
+}
+
+.logo{
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:-0.5px;
+}
+
+.nav-links{
+    display:flex;
+    gap:2rem;
+    list-style:none;
+}
+
+.nav-item{
+    color:#6b7280;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.nav-item:hover{
+    color:#111827;
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero{
+    height:85vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:2rem;
+}
+
+.hero-content{
+    text-align:center;
+    max-width:650px;
+}
+
+#mainHeading{
+    font-size:4rem;
+    font-weight:700;
+    line-height:1.1;
+
+    letter-spacing:-2px;
+
+    margin-bottom:1rem;
+}
+
+#subHeading{
+    font-size:1.1rem;
+    color:#6b7280;
+
+    line-height:1.8;
+
+    margin-bottom:2.5rem;
+}
+
+/* ---------- BUTTON ---------- */
+
+#addNoteBtn{
+    border:none;
+
+    background:#111827;
+    color:white;
+
+    padding:0.9rem 1.8rem;
+
+    border-radius:999px;
+
+    font-size:1rem;
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:all .25s ease;
+}
+
+#addNoteBtn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(17,24,39,0.15);
+}
+/* Notes Header */
+
+.notes-header{
+    width:80%;
+    max-width:900px;
+
+    margin:3rem auto 2rem;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.notes-header h1{
+    font-size:2rem;
+    font-weight:700;
+    letter-spacing:-1px;
+}
+
+#addBtn{
+    width:50px;
+    height:50px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#111827;
+    color:white;
+
+    font-size:1.8rem;
+    cursor:pointer;
+
+    transition:0.2s ease;
+}
+
+#addBtn:hover{
+    transform:scale(1.08);
+}
+
+
+/* Notes Container */
+
+#notesContainer{
+    width:80%;
+    max-width:900px;
+
+    margin:auto;
+
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+}
+
+
+/* Note Card */
+
+.note{
+    background:white;
+
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+
+    padding:1.2rem;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.04);
+
+    transition:0.2s ease;
+}
+
+.note:hover{
+    transform:translateY(-2px);
+}
+
+.note h3{
+    font-size:1.1rem;
+    margin-bottom:0.6rem;
+}
+
+.note p{
+    color:#6b7280;
+    line-height:1.5;
+    margin-bottom:1rem;
+}
+
+
+/* Delete Button */
+
+.deleteBtn,.editBtn{
+    border:none;
+
+    padding:0.6rem 1rem ;
+    margin:10px;
+    border-radius:8px;
+
+    background:#f3f4f6;
+    color:#111827;
+
+    cursor:pointer;
+
+    transition:0.2s ease;
+}
+
+.deleteBtn:hover{
+    background:#e5e7eb;
+}
+.container{
+    width:min(800px,90%);
+    margin:3rem auto;
+}
+
+h1{
+    margin-bottom:2rem;
+}
+
+.note-form-container{
+    width:min(500px,90%);
+    margin:3rem auto;
+
+    background:white;
+
+    padding:2rem;
+
+    border-radius:16px;
+
+    border:1px solid #e5e7eb;
+
+    box-shadow:
+        0 1px 3px rgba(0,0,0,.05),
+        0 10px 25px rgba(0,0,0,.05);
+}
+
+.note-form-container h2{
+    margin-bottom:1.5rem;
+    font-size:1.6rem;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:.5rem;
+    margin-bottom:1.25rem;
+}
+
+.form-group label{
+    font-weight:500;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+
+    padding:.9rem 1rem;
+
+    border:1px solid #d1d5db;
+    border-radius:10px;
+
+    font-size:1rem;
+
+    outline:none;
+
+    transition:.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#111827;
+}
+
+.form-group textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+.form-buttons{
+    display:flex;
+    gap:1rem;
+    justify-content:flex-end;
+}
+
+#saveBtn,
+#cancelBtn{
+    border:none;
+
+    padding:.8rem 1.5rem;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:.95rem;
+}
+
+#saveBtn{
+    background:#111827;
+    color:white;
+}
+
+#cancelBtn{
+    background:#f3f4f6;
+}
+#themeBtn{
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+/* BODY */
+body.dark-mode{
+    background-color:#0f172a;
+    color:#f8fafc;
+}
+
+/* NAVBAR */
+body.dark-mode .navbar{
+    background-color:#111827;
+    border-bottom:1px solid #374151;
+}
+
+body.dark-mode .logo,
+body.dark-mode .nav-item{
+    color:#f8fafc;
+}
+
+body.dark-mode .nav-item:hover{
+    color:#60a5fa;
+}
+
+/* HERO SECTION */
+body.dark-mode #mainHeading{
+    color:#f8fafc;
+}
+
+body.dark-mode #subHeading{
+    color:#94a3b8;
+}
+
+/* BUTTONS */
+body.dark-mode #addNoteBtn,
+body.dark-mode #addBtn,
+body.dark-mode #saveBtn{
+    background-color:#2563eb;
+    color:white;
+}
+
+body.dark-mode #addNoteBtn:hover,
+body.dark-mode #addBtn:hover,
+body.dark-mode #saveBtn:hover{
+    background-color:#1d4ed8;
+}
+
+body.dark-mode #cancelBtn{
+    background-color:#1e293b;
+    color:#f8fafc;
+}
+
+/* NOTES PAGE CARDS */
+body.dark-mode .note{
+    background-color:#1e293b;
+    border:1px solid #334155;
+    box-shadow:none;
+}
+
+body.dark-mode .note p,
+body.dark-mode .note h3{
+    color:#f8fafc;
+}
+
+/* EDIT & DELETE BUTTONS */
+body.dark-mode .editBtn,
+body.dark-mode .deleteBtn{
+    background-color:#334155;
+    color:#f8fafc;
+}
+
+body.dark-mode .editBtn:hover,
+body.dark-mode .deleteBtn:hover{
+    background-color:#475569;
+}
+
+/* FORM CONTAINER */
+body.dark-mode .note-form-container{
+    background-color:#1e293b;
+    border:1px solid #334155;
+    box-shadow:none;
+}
+
+body.dark-mode .note-form-container h2,
+body.dark-mode label{
+    color:#f8fafc;
+}
+
+/* INPUTS */
+body.dark-mode input,
+body.dark-mode textarea{
+    background-color:#0f172a;
+    color:#f8fafc;
+    border:1px solid #334155;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder{
+    color:#94a3b8;
+}
+
+/* POPUP */
+body.dark-mode .popup-box{
+    background-color:#1e293b;
+    color:#f8fafc;
+    border:1px solid #334155;
+}
+
+/* THEME BUTTON */
+body.dark-mode #themeBtn{
+    background:none;
+    color:#f8fafc;
+}
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.5);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:1000;
+}
+
+.popup-content{
+    background:#ffffff;
+
+    width:90%;
+    max-width:500px;
+
+    padding:2rem;
+
+    border-radius:16px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+
+    animation:popupAppear 0.2s ease;
+}
+
+.popup-content h2{
+    margin-bottom:1rem;
+
+    font-size:1.8rem;
+
+    color:#111827;
+}
+
+.popup-content p{
+    color:#4b5563;
+
+    line-height:1.7;
+
+    white-space:pre-wrap;
+}
+
+#closePopup{
+    margin-top:1.5rem;
+
+    padding:0.7rem 1.2rem;
+
+    border:none;
+    border-radius:8px;
+
+    background:#2563eb;
+    color:white;
+
+    cursor:pointer;
+}
+
+#closePopup:hover{
+    background:#1d4ed8;
+}
+
+.hidden{
+    display:none;
+}
+
+@keyframes popupAppear{
+    from{
+        opacity:0;
+        transform:scale(0.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+body.dark-mode .popup-content{
+    background:#1e293b;
+}
+
+body.dark-mode .popup-content h2{
+    color:#f8fafc;
+}
+
+body.dark-mode .popup-content p{
+    color:#cbd5e1;
+}
+
+body.dark-mode #closePopup{
+    background:#2563eb;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>notes/notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Notes</div>
+
+        <ul class="nav-links">
+            <li class="nav-item nav-home">Home</li>
+            <li class="nav-item nav-notes">Notes</li>
+        </ul>
+    </nav>
+
+    <div class="notes-header">
+        <h1>My Notes</h1>
+        <button id="addBtn">+</button>
+    </div>
+
+    <div id="notesContainer">
+        
+    </div>
+    <div id="notePopup" class="popup hidden">
+    <div class="popup-content">
+        <h2 id="popupTitle"></h2>
+        <p id="popupContent"></p>
+
+        <button id="closePopup">Close</button>
+    </div>
+</div>
+    <script src="theme.js"></script>
+    <script src="notes.js"></script>
+    
+</body>
+</html>
